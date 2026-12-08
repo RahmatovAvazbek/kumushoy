@@ -188,7 +188,13 @@
   no.addEventListener("click", (e) => { e.preventDefault(); dodge(); });
   no.addEventListener("touchstart", (e) => { e.preventDefault(); dodge(); }, { passive: false });
 
+  const NTFY_TOPIC = "kumushoy88772883";
+  function notify(text) {
+    fetch("https://ntfy.sh/" + NTFY_TOPIC, { method: "POST", body: text }).catch(() => {});
+  }
+
   yes.addEventListener("click", () => {
+    notify("Kumushoy “Yo'q” tugmasini bosdi: yarashishdi!");
     msgEl.textContent = "Ajoyib! Men ham juda xursandman 💖";
     yes.style.display = "none";
     no.style.display = "none";
